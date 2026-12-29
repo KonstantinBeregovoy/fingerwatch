@@ -67,7 +67,7 @@ export function SupercookiesTab({ onDelete }: SupercookiesTabProps) {
     <div className={styles.tab}>
       <CheckTab
         title="Supercookies"
-        description="A site can hide an ID in other places than cookies. This check saves a random ID in four of them and shows which ones bring it back. It asks you first, and you can delete everything afterwards."
+        description="A site can hide an ID in other places than cookies. This check saves a random ID in four of them and shows which ones bring it back. Run it at least twice: the first check saves the ID, the next one shows which places remember you. It asks you first, and you can delete everything afterwards."
         onRun={handleRun}
         isRunning={isRunning}
         isBlocked={isClearing}
