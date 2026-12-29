@@ -1,6 +1,7 @@
 import { BrowserConclusion } from '../content/BrowserConclusion';
 import { CompareCallout } from '../content/CompareCallout';
 import { NicknameNote } from '../content/NicknameNote';
+import { SpoofingConclusion } from '../content/SpoofingConclusion';
 import { DataTable } from '../ds-candidates/DataTable';
 import type { DataTableColumn } from '../ds-candidates/DataTable';
 import { isInNickname } from '../signals/collectSignals';
@@ -12,6 +13,7 @@ import { getTracking, groupByTracking } from '../signals/groupByTracking';
 import type { Tracking } from '../signals/groupByTracking';
 import type { LastCheck } from '../signals/lastCheck';
 import type { SignalResult } from '../signals/signal';
+import type { Spoofing } from '../spoofing/findSpoofing';
 import styles from './FingerprintResult.module.css';
 
 const SIGNAL_COLUMN: DataTableColumn<SignalResult> = {
@@ -78,6 +80,8 @@ interface FingerprintResultProps {
   fingerprint: Fingerprint;
   /** Signals that the browser visibly changes. */
   protectedIds: ReadonlySet<string>;
+  /** Traces of changed values, not a part of the fingerprint. */
+  spoofing: Spoofing;
   /** The check before this one in the same tab. */
   lastCheck?: LastCheck;
   /** This check is kept for the next one. */
@@ -88,6 +92,7 @@ interface FingerprintResultProps {
 export function FingerprintResult({
   fingerprint,
   protectedIds,
+  spoofing,
   lastCheck,
   isSaved,
 }: FingerprintResultProps) {
@@ -111,6 +116,7 @@ export function FingerprintResult({
         }
         isSaved={isSaved}
       />
+      <SpoofingConclusion spoofing={spoofing} noisyIds={protectedIds} />
       <DataTable
         caption="Signals"
         columns={getColumns(protectedIds, lastCheck)}
