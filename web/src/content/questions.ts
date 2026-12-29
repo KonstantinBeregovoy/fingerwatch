@@ -18,11 +18,11 @@ export const QUESTIONS = [
   {
     question: 'Can I delete my fingerprint?',
     answer:
-      'No, there is nothing to delete. A fingerprint is not saved in your browser: a site can compute it again on every visit. It can change when you update the browser or change its settings.',
+      'Not the way you delete cookies. A site does not need to save a fingerprint in your browser: it can compute it again on every visit. It can change when you update the browser or change its settings.',
   },
   {
     question: 'What does Trace Lab do with my data?',
     answer:
-      'The Browser check sends nothing. The Network check shows what our server sees and does not save it. Supercookies and Behavior start only after you agree. Supercookies saves a random ID in your browser; the browser sends it to our server, which does not store it. Behavior sends 50 numbers about the rhythm of your typing, mouse and scrolling when you press “Compare”. The server saves them with a random ID and the date for 14 days at most, and backups keep them for 7 more days.',
+      'The Browser check sends nothing and keeps only the hashes of your last check, short codes made from the values, in the browser until you close the tab. The Network check shows what our server sees and does not save it. Supercookies and Behavior start only after you agree. Supercookies saves a random ID in your browser; the browser sends it to our server, which does not store it. Behavior sends 50 numbers about the rhythm of your typing, mouse and scrolling when you press “Compare”. The server saves them with a random ID and the date for 14 days at most, and backups keep them for 7 more days.',
   },
 ] as const;

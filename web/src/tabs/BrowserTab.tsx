@@ -6,22 +6,33 @@ import { Callout } from '../ds-candidates/Callout';
 import { BROWSER_SIGNALS } from '../signals/browserSignals';
 import { collectSignals } from '../signals/collectSignals';
 import type { Fingerprint } from '../signals/collectSignals';
+import { loadLastCheck, saveLastCheck } from '../signals/lastCheck';
+import type { LastCheck } from '../signals/lastCheck';
 import styles from './BrowserTab.module.css';
+
+interface Outcome {
+  fingerprint: Fingerprint;
+  lastCheck?: LastCheck;
+  isSaved: boolean;
+}
 
 export function BrowserTab() {
   const [isRunning, setIsRunning] = useState(false);
-  const [fingerprint, setFingerprint] = useState<Fingerprint>();
+  const [outcome, setOutcome] = useState<Outcome>();
   const [hasFailed, setHasFailed] = useState(false);
 
   async function run() {
     setIsRunning(true);
     setHasFailed(false);
     try {
-      setFingerprint(await collectSignals(BROWSER_SIGNALS));
+      const fingerprint = await collectSignals(BROWSER_SIGNALS);
+      const lastCheck = loadLastCheck();
+      const isSaved = saveLastCheck(fingerprint.results);
+      setOutcome({ fingerprint, lastCheck, isSaved });
     } catch {
       // A blocked signal is only "unavailable". This is for the hash itself,
       // for example on a page opened without HTTPS.
-      setFingerprint(undefined);
+      setOutcome(undefined);
       setHasFailed(true);
     } finally {
       setIsRunning(false);
@@ -32,14 +43,14 @@ export function BrowserTab() {
     <div className={styles.tab}>
       <CheckTab
         title="Browser"
-        description="Any site can read small details about your browser and device and combine them into a fingerprint. This check does the same. Everything is computed in your browser: nothing is sent or stored."
+        description="Any site can read small details about your browser and device and combine them into a fingerprint. This check does the same. Everything is computed in your browser and nothing is sent. To compare your next check, this tab keeps the hashes until you close it."
         onRun={() => void run()}
         isRunning={isRunning}
         doneMessage={
           hasFailed
             ? 'The check could not finish.'
-            : fingerprint &&
-              `Check complete. Your nickname: ${fingerprint.nickname}`
+            : outcome &&
+              `Check complete. Your nickname: ${outcome.fingerprint.nickname}`
         }
       >
         {hasFailed ? (
@@ -47,7 +58,7 @@ export function BrowserTab() {
             <p>Your browser did not let this page compute the fingerprint.</p>
           </Callout>
         ) : (
-          fingerprint && <FingerprintResult fingerprint={fingerprint} />
+          outcome && <FingerprintResult {...outcome} />
         )}
       </CheckTab>
       <BrowserSignals />
