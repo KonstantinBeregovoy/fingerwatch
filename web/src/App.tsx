@@ -3,6 +3,7 @@ import { useState } from 'react';
 import styles from './App.module.css';
 import { AboutSection } from './content/AboutSection';
 import { EntropySection } from './content/EntropySection';
+import { Footer } from './content/Footer';
 import { LinksSection } from './content/LinksSection';
 import { ProtectionSection } from './content/ProtectionSection';
 import { Tabs } from './ds-candidates/Tabs';
@@ -65,6 +66,7 @@ export function App() {
           </Sections>
         </Wrap>
       </main>
+      <Footer />
     </>
   );
 }
