@@ -1,0 +1,14 @@
+.result {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.behavior {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.heading,
+.text {
+  margin-bottom: 0;
+}

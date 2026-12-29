@@ -1,0 +1,21 @@
+name = "trace-lab-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-17"
+# No usage statistics from Wrangler to Cloudflare.
+send_metrics = false
+
+# Requests are not logged: the site promises not to store them.
+[observability]
+enabled = false
+
+# Records of the Behavior check. Wrangler makes the database at the first deploy.
+[[d1_databases]]
+binding = "DB"
+database_name = "trace-lab"
+
+# Every hour: deletes old records.
+[triggers]
+crons = ["0 * * * *"]
+
+[dev]
+port = 5184

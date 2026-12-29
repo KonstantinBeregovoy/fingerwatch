@@ -1,0 +1,30 @@
+/* кандидат в Bereg DS */
+
+/* Tabs that switch panels on the page. Same look as .filter-tab, which is for navigation (aria-current). */
+.tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.tab {
+  background: transparent;
+  line-height: var(--leading-body);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  color: var(--accent-ink);
+}
+
+@media (forced-colors: active) {
+  .tab[aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}

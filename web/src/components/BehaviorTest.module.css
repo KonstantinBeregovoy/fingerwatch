@@ -1,0 +1,27 @@
+.test {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.label {
+  margin-bottom: var(--space-2);
+}
+
+.box {
+  display: grid;
+  gap: var(--space-16);
+  block-size: calc(4 * var(--space-16));
+  padding: var(--space-6);
+  overflow-y: auto;
+  background: var(--surface);
+  border: var(--border-thin) solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.box > p {
+  margin: 0;
+}
+
+.submit {
+  justify-self: start;
+}

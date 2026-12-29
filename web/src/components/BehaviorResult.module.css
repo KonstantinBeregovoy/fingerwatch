@@ -1,0 +1,8 @@
+.result {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.text {
+  margin-bottom: 0;
+}

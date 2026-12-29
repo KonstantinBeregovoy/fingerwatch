@@ -1,0 +1,7 @@
+.main {
+  padding-block: var(--space-12);
+}
+
+.sections {
+  margin-top: var(--space-16);
+}

@@ -1,0 +1,12 @@
+.result {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.label {
+  margin-bottom: var(--space-1);
+}
+
+.summary {
+  margin-bottom: 0;
+}

@@ -1,0 +1,22 @@
+.tab {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.title {
+  margin-bottom: var(--space-4);
+}
+
+.description {
+  margin-bottom: 0;
+}
+
+.resultHeading {
+  margin-bottom: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

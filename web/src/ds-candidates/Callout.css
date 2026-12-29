@@ -1,0 +1,18 @@
+/* кандидат в Bereg DS */
+
+.callout {
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border-inline-start: var(--border-thick) solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+}
+
+.callout-title {
+  margin-bottom: var(--space-1);
+  font-weight: var(--weight-semibold);
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}

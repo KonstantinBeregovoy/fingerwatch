@@ -1,0 +1,36 @@
+/* кандидат в Bereg DS */
+
+.meter {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.meter-text {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.meter-value {
+  font-family: var(--mono);
+  font-weight: var(--weight-semibold);
+}
+
+.meter-track {
+  block-size: var(--space-3);
+  overflow: hidden;
+  border: var(--border-thin) solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.meter-bar {
+  block-size: 100%;
+  background: var(--accent);
+}
+
+@media (forced-colors: active) {
+  .meter-bar {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

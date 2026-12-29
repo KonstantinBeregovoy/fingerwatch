@@ -1,0 +1,38 @@
+/* кандидат в Bereg DS */
+
+.dialog {
+  box-sizing: border-box;
+  inline-size: min(100% - 2 * var(--space-4), var(--wrap) / 2);
+  max-block-size: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: var(--space-6);
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-thin) solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
+.dialog-title {
+  margin-block: 0 var(--space-4);
+}
+
+/* Gets the focus only from the script, to read a long text from the start. */
+.dialog-title:focus {
+  outline: none;
+}
+
+.dialog-text > :last-child {
+  margin-bottom: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

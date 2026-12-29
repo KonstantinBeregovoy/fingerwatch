@@ -1,0 +1,16 @@
+.overview {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.label {
+  margin-bottom: var(--space-1);
+}
+
+.nickname {
+  margin-bottom: var(--space-2);
+}
+
+.note {
+  margin-bottom: 0;
+}
