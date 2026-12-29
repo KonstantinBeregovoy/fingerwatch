@@ -1,60 +1,63 @@
 import type { SignalGroups } from '../signals/compareSignals';
+import type { TrackingGroups } from '../signals/groupByTracking';
 import { SIGNAL_NAMES } from './signalNames';
 
 interface BrowserConclusionProps {
-  signals: SignalGroups;
-  /** There was a check before this one in the same tab. */
-  isRepeated: boolean;
+  tracking: TrackingGroups;
+  /** Only if there was a check before this one in the same tab. */
+  changes?: SignalGroups;
   /** The hashes are kept for the next check. */
   isSaved: boolean;
 }
 
 /** The result of the Browser check in plain words. */
 export function BrowserConclusion({
-  signals: { same, changed, appeared, unavailable },
-  isRepeated,
+  tracking: { trackable, protected: hidden, unavailable },
+  changes,
   isSaved,
 }: BrowserConclusionProps) {
-  const available = same.length + changed.length + appeared.length;
-  const total = available + unavailable.length;
+  const total = trackable.length + hidden.length + unavailable.length;
 
   return (
     <div className="prose">
       <h4 className="text-h3">What this means</h4>
       <p>
-        This page read {available} of {total} signals from your browser and
-        needed no permission for it. Together they make a fingerprint, and the
-        nickname is its short name. Any site can do the same and try to
-        recognize you without cookies.
+        This page read these signals from your browser and needed no permission
+        for it. Together they make a fingerprint, and the nickname is its short
+        name. Any site can do the same and try to recognize you without cookies.
       </p>
-      {isRepeated ? (
+      <SignalList
+        title={`A site can try to track you by ${trackable.length} of ${total} signals`}
+        ids={trackable}
+      />
+      <SignalList
+        title={`Your browser protects ${hidden.length} of ${total}`}
+        ids={hidden}
+      >
+        It changes these values or a part of them.
+      </SignalList>
+      <SignalList
+        title={`Your browser did not give ${unavailable.length} of ${total}`}
+        ids={unavailable}
+      />
+      <p className="muted">
+        The refresh rate is not counted, because it can change by itself. This
+        page cannot see every protection. A browser can also change a value only
+        once per session or give the same value to many people, as Tor Browser
+        does.
+      </p>
+      {changes && (
         <>
-          <SignalList
-            title={`Stayed the same since your last check: ${same.length} of ${total}`}
-            ids={same}
-          >
-            A site can try to recognize you by them. It works better if few
-            people have the same values.
-          </SignalList>
-          <SignalList
-            title={`Changed: ${changed.length} of ${total}`}
-            ids={changed}
-          >
-            It is harder to recognize you by a value that keeps changing. Your
-            browser may be hiding the real one, or something is different now,
-            such as the zoom or the monitor.
-          </SignalList>
-          <SignalList
-            title={`Not available last time: ${appeared.length} of ${total}`}
-            ids={appeared}
-          />
+          <p>
+            <strong>Since your last check:</strong>{' '}
+            {`${changes.same.length} the same, ${changes.changed.length} changed.`}
+          </p>
+          <SignalList title="Changed" ids={changes.changed} />
+          <SignalList title="Not available last time" ids={changes.appeared} />
         </>
-      ) : (
-        <SignalList title="A site can try to track you by" ids={appeared} />
       )}
-      <SignalList title="Your browser did not give" ids={unavailable} />
       <p>
-        {isRepeated
+        {changes
           ? 'This compares two checks in this tab. Some browsers change the values only for a new session. To see it, compare the nickname in a new private window.'
           : isSaved &&
             'Run the check again to see which values change and which stay the same.'}

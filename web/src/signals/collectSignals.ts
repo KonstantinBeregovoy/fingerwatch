@@ -15,6 +15,10 @@ export interface Fingerprint {
  */
 const ONLY_SHOWN: ReadonlySet<string> = new Set(['refresh-rate']);
 
+export function isInNickname(id: string): boolean {
+  return !ONLY_SHOWN.has(id);
+}
+
 /**
  * Runs the signals one by one. Each starts in its own task, so the page can
  * paint in between and slow drawing does not eat into the audio timeout.
@@ -29,7 +33,7 @@ export async function collectSignals(
   }
   const hash = await hashValue(
     results
-      .filter(({ id }) => !ONLY_SHOWN.has(id))
+      .filter(({ id }) => isInNickname(id))
       .map(({ id, hash }) => [id, hash]),
   );
   return { results, hash, nickname: getNickname(hash) };

@@ -3,21 +3,25 @@ import { CompareCallout } from '../content/CompareCallout';
 import { NicknameNote } from '../content/NicknameNote';
 import { DataTable } from '../ds-candidates/DataTable';
 import type { DataTableColumn } from '../ds-candidates/DataTable';
+import { isInNickname } from '../signals/collectSignals';
 import type { Fingerprint } from '../signals/collectSignals';
 import { getSignalChange, groupSignals } from '../signals/compareSignals';
 import type { SignalChange } from '../signals/compareSignals';
 import { formatValue } from '../signals/formatValue';
+import { getTracking, groupByTracking } from '../signals/groupByTracking';
+import type { Tracking } from '../signals/groupByTracking';
 import type { LastCheck } from '../signals/lastCheck';
 import type { SignalResult } from '../signals/signal';
 import styles from './FingerprintResult.module.css';
 
-const COLUMNS: readonly DataTableColumn<SignalResult>[] = [
-  {
-    id: 'signal',
-    header: 'Signal',
-    cell: ({ label }) => label,
-    rowHeader: true,
-  },
+const SIGNAL_COLUMN: DataTableColumn<SignalResult> = {
+  id: 'signal',
+  header: 'Signal',
+  cell: ({ label }) => label,
+  rowHeader: true,
+};
+
+const VALUE_COLUMNS: readonly DataTableColumn<SignalResult>[] = [
   {
     id: 'value',
     header: 'Value',
@@ -33,6 +37,13 @@ const COLUMNS: readonly DataTableColumn<SignalResult>[] = [
   },
 ];
 
+const TRACKING: Readonly<Record<Tracking, string>> = {
+  trackable: 'Can track you',
+  protected: 'Browser protects you',
+  unavailable: 'Not available',
+  notCounted: 'Not counted',
+};
+
 const CHANGES: Readonly<Record<SignalChange, string>> = {
   same: 'Same',
   changed: 'Changed',
@@ -41,25 +52,32 @@ const CHANGES: Readonly<Record<SignalChange, string>> = {
 };
 
 function getColumns(
+  protectedIds: ReadonlySet<string>,
   lastCheck?: LastCheck,
 ): readonly DataTableColumn<SignalResult>[] {
-  if (!lastCheck) {
-    return COLUMNS;
-  }
-  const [signal, ...others] = COLUMNS;
-  return [
-    signal,
+  const columns = [
+    SIGNAL_COLUMN,
     {
+      id: 'tracking',
+      header: 'Tracking',
+      cell: (result: SignalResult) =>
+        TRACKING[getTracking(result, protectedIds)],
+    },
+  ];
+  if (lastCheck) {
+    columns.push({
       id: 'change',
       header: 'Since last check',
       cell: (result) => CHANGES[getSignalChange(result, lastCheck)],
-    },
-    ...others,
-  ];
+    });
+  }
+  return [...columns, ...VALUE_COLUMNS];
 }
 
 interface FingerprintResultProps {
   fingerprint: Fingerprint;
+  /** Signals that the browser visibly changes. */
+  protectedIds: ReadonlySet<string>;
   /** The check before this one in the same tab. */
   lastCheck?: LastCheck;
   /** This check is kept for the next one. */
@@ -69,6 +87,7 @@ interface FingerprintResultProps {
 /** Nickname of the visitor, what it means and the table of signals behind it. */
 export function FingerprintResult({
   fingerprint,
+  protectedIds,
   lastCheck,
   isSaved,
 }: FingerprintResultProps) {
@@ -82,13 +101,19 @@ export function FingerprintResult({
         <p className={`text-code ${styles.hash}`}>{fingerprint.hash}</p>
       </div>
       <BrowserConclusion
-        signals={groupSignals(fingerprint.results, lastCheck)}
-        isRepeated={lastCheck !== undefined}
+        tracking={groupByTracking(fingerprint.results, protectedIds)}
+        changes={
+          lastCheck &&
+          groupSignals(
+            fingerprint.results.filter(({ id }) => isInNickname(id)),
+            lastCheck,
+          )
+        }
         isSaved={isSaved}
       />
       <DataTable
         caption="Signals"
-        columns={getColumns(lastCheck)}
+        columns={getColumns(protectedIds, lastCheck)}
         rows={fingerprint.results}
         getRowKey={({ id }) => id}
       />

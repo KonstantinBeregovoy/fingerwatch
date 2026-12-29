@@ -11,7 +11,7 @@ const RENDER_TIMEOUT_MS = 1000;
  * Renders a short tone in memory, nothing is played. Small differences in
  * floating-point math between browsers and CPUs change the samples.
  */
-async function readAudio() {
+export async function readAudio() {
   const context = new OfflineAudioContext(1, SAMPLE_COUNT, SAMPLE_RATE);
 
   const oscillator = context.createOscillator();

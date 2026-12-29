@@ -48,10 +48,14 @@
   white-space: nowrap;
 }
 
-/* Narrow screens: less padding, so that words fit into four columns. */
+/* Narrow screens: less padding, and with five columns the cut values give their width to the words. */
 @media (width < 30rem) {
   .data-table th,
   .data-table td {
     padding-inline: var(--space-1);
+  }
+
+  .data-table:has(th:nth-child(5)) thead .data-table-truncate {
+    inline-size: 12%;
   }
 }

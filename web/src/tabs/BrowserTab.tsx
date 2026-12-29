@@ -6,12 +6,14 @@ import { Callout } from '../ds-candidates/Callout';
 import { BROWSER_SIGNALS } from '../signals/browserSignals';
 import { collectSignals } from '../signals/collectSignals';
 import type { Fingerprint } from '../signals/collectSignals';
+import { findProtected } from '../signals/findProtected';
 import { loadLastCheck, saveLastCheck } from '../signals/lastCheck';
 import type { LastCheck } from '../signals/lastCheck';
 import styles from './BrowserTab.module.css';
 
 interface Outcome {
   fingerprint: Fingerprint;
+  protectedIds: ReadonlySet<string>;
   lastCheck?: LastCheck;
   isSaved: boolean;
 }
@@ -26,9 +28,10 @@ export function BrowserTab() {
     setHasFailed(false);
     try {
       const fingerprint = await collectSignals(BROWSER_SIGNALS);
+      const protectedIds = await findProtected(fingerprint.results);
       const lastCheck = loadLastCheck();
       const isSaved = saveLastCheck(fingerprint.results);
-      setOutcome({ fingerprint, lastCheck, isSaved });
+      setOutcome({ fingerprint, protectedIds, lastCheck, isSaved });
     } catch {
       // A blocked signal is only "unavailable". This is for the hash itself,
       // for example on a page opened without HTTPS.
