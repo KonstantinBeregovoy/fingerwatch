@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-width="2.75" stroke-linecap="round">
+  <!-- Colors of Bereg DS: navy 900, blue 300, amber 300. -->
+  <rect width="32" height="32" rx="6" fill="#0a1220" />
+  <path d="M6 21v-4.5a10 10 0 0 1 20 0V21" stroke="#78c2ff" />
+  <path d="M11 25v-8.5a5 5 0 0 1 10 0V25" stroke="#78c2ff" />
+  <path d="M16 17v9" stroke="#f2b45e" />
+</svg>

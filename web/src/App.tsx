@@ -4,8 +4,10 @@ import styles from './App.module.css';
 import { AboutSection } from './content/AboutSection';
 import { EntropySection } from './content/EntropySection';
 import { Footer } from './content/Footer';
+import { Intro } from './content/Intro';
 import { LinksSection } from './content/LinksSection';
 import { ProtectionSection } from './content/ProtectionSection';
+import { QuestionsSection } from './content/QuestionsSection';
 import { Tabs } from './ds-candidates/Tabs';
 import { AllTab } from './tabs/AllTab';
 import { BehaviorTab } from './tabs/BehaviorTab';
@@ -24,11 +26,12 @@ export function App() {
     <>
       <header className="site-header">
         <Wrap>
-          <h1 className="brand">Trace Lab</h1>
+          <span className="brand">Trace Lab</span>
         </Wrap>
       </header>
       <main className={styles.main}>
         <Wrap>
+          <Intro />
           <Tabs
             label="Fingerprinting checks"
             items={[
@@ -62,6 +65,7 @@ export function App() {
             <AboutSection />
             <EntropySection />
             <ProtectionSection />
+            <QuestionsSection />
             <LinksSection />
           </Sections>
         </Wrap>

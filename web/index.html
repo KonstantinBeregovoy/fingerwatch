@@ -3,10 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trace Lab</title>
+    <title>Browser Fingerprint Test: How Sites Track You | Trace Lab</title>
+    <meta
+      name="description"
+      content="Test your browser fingerprint and see how websites recognize you without cookies: canvas, fonts, IP address, supercookies and typing rhythm. Free, no sign-up."
+    />
+    <link rel="canonical" href="https://trace.bereg.dev/" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="128x128" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content="Trace Lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trace.bereg.dev/" />
+    <meta property="og:title" content="What does your browser give away?" />
+    <meta
+      property="og:description"
+      content="See how websites can recognize you without cookies, on your own browser."
+    />
+    <meta property="og:image" content="https://trace.bereg.dev/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Trace Lab: what does your browser give away? A browser fingerprint test."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://trace.bereg.dev/#site",
+            "name": "Trace Lab",
+            "url": "https://trace.bereg.dev/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://trace.bereg.dev/#author" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://trace.bereg.dev/#app",
+            "name": "Trace Lab: browser fingerprint test",
+            "url": "https://trace.bereg.dev/",
+            "image": "https://trace.bereg.dev/og.png",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": { "@id": "https://trace.bereg.dev/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://trace.bereg.dev/#author",
+            "name": "Konstantin Beregovoy",
+            "url": "https://bereg.dev/",
+            "sameAs": [
+              "https://www.linkedin.com/in/konstantin-beregovoy/",
+              "https://github.com/KonstantinBeregovoy"
+            ]
+          }
+        ]
+      }
+    </script>
+    <!--faq-data-->
   </head>
   <body>
-    <div id="root" class="page"></div>
+    <div id="root" class="page"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

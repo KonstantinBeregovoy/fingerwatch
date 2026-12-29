@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  Source of public/og.png, the picture in link previews. To make it again, run
+  in this folder, with the path to Chrome or Chromium as "chrome":
+  chrome --headless --hide-scrollbars --window-size=1200,630 --allow-file-access-from-files --virtual-time-budget=3000 --screenshot=../public/og.png og-image.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Trace Lab</title>
+    <link
+      rel="stylesheet"
+      href="../../node_modules/bereg-ds/dist/css/bereg-ds.css"
+    />
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100vh;
+        margin: 0;
+        padding: var(--space-16);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: var(--space-6);
+      }
+      .top img {
+        height: var(--space-16);
+      }
+      p {
+        margin: 0;
+      }
+      h1 {
+        text-wrap: balance;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <img src="../public/favicon.svg" alt="" />
+      <p class="text-facts">Trace Lab</p>
+    </div>
+    <h1>What does your browser give away?</h1>
+    <p class="text-h1-subtitle">Browser fingerprint test · trace.bereg.dev</p>
+  </body>
+</html>

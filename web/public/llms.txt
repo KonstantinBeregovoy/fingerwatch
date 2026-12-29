@@ -1,0 +1,21 @@
+# Trace Lab
+
+> A free browser fingerprint test. It shows how websites can recognize a visitor without cookies, on the visitor's own browser.
+
+Made by [Konstantin Beregovoy](https://bereg.dev/). The site is one page: https://trace.bereg.dev/. The checks need JavaScript and start when the visitor presses "Run check".
+
+## Checks
+
+- Browser: canvas, WebGL, audio, Intl, navigator, screen, refresh rate, fonts and media devices. Together they give a fingerprint and a nickname made from it. The refresh rate is shown but not counted in the nickname. Nothing is sent or stored.
+- Network: what the server sees in one request, such as the IP address, the connection and the headers. Nothing is saved.
+- Supercookies: a random ID saved in localStorage, IndexedDB, the Cache API and the browser cache (ETag), and how it comes back after a part of it is deleted. The server gets the ID and does not store it. Starts only after consent.
+- Behavior: the rhythm of typing, mouse and scrolling, compared with earlier tries. Starts only after consent. Records are deleted after 14 days at most, and database backups keep them for 7 more days.
+- Check all: all the checks above with one consent.
+
+## Also on the page
+
+- How each signal works
+- What fingerprinting is
+- How rare details add up (entropy)
+- How to protect yourself, browser by browser
+- Questions and answers

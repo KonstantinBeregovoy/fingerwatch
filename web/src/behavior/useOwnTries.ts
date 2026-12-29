@@ -14,7 +14,12 @@ const enqueue = createQueue();
 
 /** The tries that this browser has saved on the server. */
 export function useOwnTries() {
-  const hasTries = useSyncExternalStore(subscribeOwnIds, hasOwnIds);
+  const hasTries = useSyncExternalStore(
+    subscribeOwnIds,
+    hasOwnIds,
+    // For the prerendered page, which knows nothing about the visitor.
+    () => false,
+  );
   /** ID of a try without an answer: the server may have saved it. */
   const pendingId = useRef<string>(null);
 

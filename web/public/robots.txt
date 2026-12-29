@@ -1,0 +1,7 @@
+# Search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+# Answers of the checks, not pages.
+Disallow: /api/
+
+Sitemap: https://trace.bereg.dev/sitemap.xml
