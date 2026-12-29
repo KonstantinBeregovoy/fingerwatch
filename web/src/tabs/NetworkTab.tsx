@@ -7,16 +7,20 @@ import { Callout } from '../ds-candidates/Callout';
 
 export function NetworkTab() {
   const [isRunning, setIsRunning] = useState(false);
+  // Only in memory: the site promises not to save this data. A failed check
+  // keeps them, so that the next one still has something to compare with.
   const [info, setInfo] = useState<NetworkInfo>();
+  const [lastInfo, setLastInfo] = useState<NetworkInfo>();
   const [hasFailed, setHasFailed] = useState(false);
 
   async function run() {
     setIsRunning(true);
     setHasFailed(false);
     try {
-      setInfo(await getNetworkInfo());
+      const newInfo = await getNetworkInfo();
+      setLastInfo(info);
+      setInfo(newInfo);
     } catch {
-      setInfo(undefined);
       setHasFailed(true);
     } finally {
       setIsRunning(false);
@@ -44,7 +48,7 @@ export function NetworkTab() {
           </p>
         </Callout>
       ) : (
-        info && <NetworkResult info={info} />
+        info && <NetworkResult info={info} lastInfo={lastInfo} />
       )}
     </CheckTab>
   );
