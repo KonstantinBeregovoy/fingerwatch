@@ -9,7 +9,7 @@ const MAX_DIFFERENCE = 1.5;
 
 /**
  * Refresh rate in Hz from the times of frames in milliseconds. It is rounded
- * to a common rate, so that small errors do not change the fingerprint.
+ * to a common rate, so that small errors do not change the result.
  */
 export function getRefreshRate(times: readonly number[]): number {
   const gaps = times.slice(1).map((time, index) => time - times[index]);

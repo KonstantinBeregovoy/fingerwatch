@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getNickname } from '../lib/nickname';
 import { collectSignals } from './collectSignals';
+import { refreshRateSignal } from './refreshRate';
 import { createSignal } from './signal';
 
 const first = createSignal('first', 'First', () => 1);
@@ -31,5 +32,18 @@ describe('collectSignals', () => {
     const { hash } = await collectSignals([first, second]);
     const changed = createSignal('second', 'Second', () => 3);
     expect((await collectSignals([first, changed])).hash).not.toBe(hash);
+  });
+
+  it('shows the refresh rate, but keeps it out of the nickname', async () => {
+    const getRate = (rate: number) =>
+      createSignal('refresh-rate', 'Refresh rate', () => rate);
+    const at120 = await collectSignals([first, getRate(120)]);
+    const at60 = await collectSignals([first, getRate(60)]);
+    expect(at60.results.map(({ value }) => value)).toEqual([1, 60]);
+    expect(at60.hash).toBe(at120.hash);
+    expect(at60.nickname).toBe(at120.nickname);
+    // The real signal has the same id. Without a page it is "unavailable".
+    const real = await collectSignals([first, refreshRateSignal]);
+    expect(real.hash).toBe(at120.hash);
   });
 });

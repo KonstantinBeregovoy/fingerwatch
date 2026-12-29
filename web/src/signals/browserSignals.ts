@@ -8,7 +8,7 @@ import { refreshRateSignal } from './refreshRate';
 import { screenSignal } from './screen';
 import { webglSignal } from './webgl';
 
-/** Everything the nickname is made of. The order is part of the result. */
+/** All signals of the Browser tab. The order is part of the nickname. */
 export const BROWSER_SIGNALS = [
   canvasSignal,
   webglSignal,
