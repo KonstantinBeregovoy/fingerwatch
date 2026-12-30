@@ -3,7 +3,7 @@ import { createTestDb } from './behavior/createTestDb';
 import { createRouter } from './createRouter';
 import type { Handler } from './createRouter';
 
-const { DB } = createTestDb();
+const { DB, BEHAVIOR_LIMIT } = createTestDb();
 
 const router = createRouter(
   new Map<string, Map<string, Handler>>([
@@ -18,6 +18,7 @@ const router = createRouter(
 function send(path: string, init?: RequestInit, env = {}) {
   return router(new Request(`https://example.com${path}`, init), {
     DB,
+    BEHAVIOR_LIMIT,
     ...env,
   });
 }

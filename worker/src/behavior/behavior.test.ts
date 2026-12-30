@@ -82,6 +82,41 @@ describe('postBehavior', () => {
     expect(result.others).toBeCloseTo(0.96);
   });
 
+  it('finds an own record behind more than 1000 newer ones', async () => {
+    const own = await save(createVector(1));
+    vi.advanceTimersByTime(1);
+    const insert = db.DB.prepare(
+      'INSERT INTO behavior_profiles (id, vector, created_at) VALUES (?, ?, ?)',
+    );
+    const vector = JSON.stringify(createVector(0, 1));
+    for (let i = 0; i < 1001; i++) {
+      await insert.bind(createId(), vector, Date.now()).run();
+    }
+
+    expect((await save(createVector(1), [own.id])).own).toBe(1);
+  });
+
+  it('stops too many tries from one address and saves nothing', async () => {
+    const limit = vi.fn(() => Promise.resolve({ success: false }));
+    const request = new Request('https://example.com/api/behavior', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'CF-Connecting-IP': '203.0.113.7',
+      },
+      body: JSON.stringify(createBody({})),
+    });
+
+    const response = await postBehavior(request, {
+      ...db,
+      BEHAVIOR_LIMIT: { limit },
+    });
+
+    expect(response.status).toBe(429);
+    expect(limit).toHaveBeenCalledWith({ key: '203.0.113.7' });
+    expect(db.getRows()).toEqual([]);
+  });
+
   it('replaces the record when a request is repeated', async () => {
     await save(createVector(1), [], ID);
 
