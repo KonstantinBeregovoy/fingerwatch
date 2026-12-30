@@ -63,18 +63,17 @@ describe('getNetwork', () => {
     ]);
   });
 
-  it('shows the encodings of the browser, not of Cloudflare', async () => {
-    const headers = { 'Accept-Encoding': 'gzip, br' };
-
-    expect(
-      (await read(headers, { clientAcceptEncoding: 'gzip, br, zstd' })).headers,
-    ).toEqual([['accept-encoding', 'gzip, br, zstd']]);
-    expect((await read(headers)).headers).toEqual([
-      ['accept-encoding', 'gzip, br'],
-    ]);
-    expect((await read(headers, { clientAcceptEncoding: '' })).headers).toEqual(
-      [],
+  it('leaves out the headers that Cloudflare rewrites', async () => {
+    const { headers } = await read(
+      {
+        'Accept-Encoding': 'gzip, br',
+        Connection: 'Keep-Alive',
+        'User-Agent': 'Test',
+      },
+      { clientAcceptEncoding: 'gzip, deflate, br' },
     );
+
+    expect(headers).toEqual([['user-agent', 'Test']]);
   });
 
   it('never returns cookies or credentials', async () => {

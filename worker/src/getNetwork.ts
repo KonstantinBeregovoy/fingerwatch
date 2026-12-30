@@ -1,7 +1,12 @@
 import type { NetworkInfo } from './networkInfo';
 
-/** Cloudflare adds these on the way: the browser did not send them. */
-const ADDED_HEADER = /^(cf-|x-forwarded-|x-real-ip$|cdn-loop$)/;
+/**
+ * Cloudflare adds or rewrites these on the way, so they are not what the
+ * browser sent. The original `accept-encoding` cannot be restored: even
+ * `cf.clientAcceptEncoding` comes without `zstd`.
+ */
+const CLOUDFLARE_HEADER =
+  /^(cf-|x-forwarded-|x-real-ip$|cdn-loop$|connection$|accept-encoding$)/;
 
 /** A script on the page must not see these, even if a browser sends them. */
 const SECRET_HEADERS = new Set(['cookie', 'authorization']);
@@ -18,25 +23,14 @@ export function getNetwork(request: Request): Response {
     httpProtocol: cf?.httpProtocol || null,
     tlsVersion: cf?.tlsVersion || null,
     tlsCipher: cf?.tlsCipher || null,
-    headers: getBrowserHeaders(request.headers, cf?.clientAcceptEncoding),
+    headers: getBrowserHeaders(request.headers),
   };
 
   return Response.json(info, { headers: { 'Cache-Control': 'no-store' } });
 }
 
-function getBrowserHeaders(
-  headers: Headers,
-  acceptEncoding: string | undefined,
-): NetworkInfo['headers'] {
-  const sent = new Headers(headers);
-  // Cloudflare replaces this header and keeps the original apart: an empty
-  // string if there was none.
-  if (acceptEncoding) {
-    sent.set('Accept-Encoding', acceptEncoding);
-  } else if (acceptEncoding === '') {
-    sent.delete('Accept-Encoding');
-  }
-  return [...sent].filter(
-    ([name]) => !ADDED_HEADER.test(name) && !SECRET_HEADERS.has(name),
+function getBrowserHeaders(headers: Headers): NetworkInfo['headers'] {
+  return [...headers].filter(
+    ([name]) => !CLOUDFLARE_HEADER.test(name) && !SECRET_HEADERS.has(name),
   );
 }
