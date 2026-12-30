@@ -10,6 +10,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), payment=(), usb=()
 
+# "no-transform" also turns off compression. Cloudflare adds its script only to
+# pages, so the other files go without it.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
 # Previews of branches. Only trace.bereg.dev should be in search results.
 https://:preview.:account.workers.dev/*
   X-Robots-Tag: noindex
