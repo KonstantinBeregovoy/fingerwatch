@@ -49,9 +49,7 @@ describe('describeSpoofing', () => {
           {
             id: 'audio',
             label: 'Sound (Audio)',
-            reasons: [
-              'The page made the same sound twice and got different numbers.',
-            ],
+            reasons: ['The page made a sound and got back different numbers.'],
           },
           {
             id: 'hardwareConcurrency',
