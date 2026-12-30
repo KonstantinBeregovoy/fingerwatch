@@ -1,7 +1,6 @@
 import { SiteFooter } from 'bereg-ds/react';
 
-// TODO: a placeholder that goes nowhere. Put the real address before the deploy.
-const EMAIL = 'dont-forget-to-update@example.com';
+const EMAIL = 'contact-trace@bereg.dev';
 
 export function Footer() {
   return (
