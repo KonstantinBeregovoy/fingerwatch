@@ -37,8 +37,8 @@ export function NetworkConclusion({ info, changed }: NetworkConclusionProps) {
         )}
         {languages.length > 0 && (
           <li>
-            <strong>Your languages</strong> ({languages.join(', ')}): a rare mix
-            makes you stand out.
+            <strong>Your languages</strong> ({languages.join(', ')}): the rarer
+            the set, the more you stand out.
           </li>
         )}
         {headers.has('user-agent') && (

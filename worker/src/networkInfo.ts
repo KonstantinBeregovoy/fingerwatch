@@ -8,6 +8,9 @@ export interface NetworkInfo {
   httpProtocol: string | null;
   tlsVersion: string | null;
   tlsCipher: string | null;
-  /** Name and value of each header that the browser sent. */
+  /**
+   * Name and value of each header as the browser sent it, without credentials
+   * and without what Cloudflare adds or rewrites.
+   */
   headers: [name: string, value: string][];
 }
