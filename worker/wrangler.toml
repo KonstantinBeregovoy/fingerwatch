@@ -4,10 +4,18 @@ compatibility_date = "2026-12-17"
 # No usage statistics from Wrangler to Cloudflare.
 send_metrics = false
 
-# The site is in Cloudflare Pages on the same address.
+# Only trace.bereg.dev, no extra public addresses.
+workers_dev = false
+preview_urls = false
+
 [[routes]]
-pattern = "trace.bereg.dev/api/*"
-zone_name = "bereg.dev"
+pattern = "trace.bereg.dev"
+custom_domain = true
+
+# The built site. Everything except the API is a file.
+[assets]
+directory = "../web/dist"
+run_worker_first = ["/api/*"]
 
 # Requests are not logged: the site promises not to store them.
 [observability]
