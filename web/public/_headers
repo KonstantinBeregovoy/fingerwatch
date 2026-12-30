@@ -1,6 +1,3 @@
-# Cloudflare Pages. Only trace.bereg.dev should be in search results, not the
-# addresses that Cloudflare gives to the project and to its previews.
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex
+# "no-transform": Cloudflare must not add its analytics script to the page.
+/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
