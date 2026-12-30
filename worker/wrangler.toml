@@ -31,5 +31,11 @@ database_id = "bced1549-2a89-48a5-8bf8-7460d1080d0a"
 [triggers]
 crons = ["0 * * * *"]
 
+# Workers Builds makes a preview of every branch except main. It has no database
+# on purpose: a branch must not touch the records of visitors. So on a preview
+# the Behavior check says that it could not finish.
+[previews]
+observability = { enabled = false }
+
 [dev]
 port = 5184

@@ -1,3 +1,7 @@
 # "no-transform": Cloudflare must not add its analytics script to the page.
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# Previews of branches. Only trace.bereg.dev should be in search results.
+https://:preview.:account.workers.dev/*
+  X-Robots-Tag: noindex
