@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy policy of the Fingerwatch extension | Trace Lab</title>
+    <meta
+      name="description"
+      content="What the Fingerwatch browser extension sees, what it keeps on your device and what it shares: nothing leaves your browser."
+    />
+    <link rel="canonical" href="https://trace.bereg.dev/fingerwatch/privacy/" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="128x128" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="../../../node_modules/bereg-ds/dist/css/bereg-ds.css"
+    />
+    <link rel="stylesheet" href="../../src/privacy.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="wrap"><a class="brand" href="/">Trace Lab</a></div>
+      </header>
+      <main class="privacy">
+        <div class="wrap">
+          <div class="prose">
+            <h1>Privacy policy of the Fingerwatch extension</h1>
+            <p>
+              Last updated: <time datetime="2026-12-30">30 December 2026</time>
+            </p>
+            <p>
+              Your data does not leave your browser. The extension has no
+              server, no analytics and no trackers, and it sends nothing to
+              anyone.
+            </p>
+            <h2>What the extension sees</h2>
+            <p>
+              On each website it notices calls of browser features that are
+              typical for fingerprinting: Canvas, WebGL, Audio,
+              <code>navigator</code>, <code>Intl</code>, the list of media
+              devices, WebRTC, the battery, the list of speech voices, the
+              screen, text measured in many fonts and series of animation
+              frames. It records which feature was called, how many times, when
+              and by which script: the address of the script without the part
+              after "?", or the name of the site if the script is in the page
+              itself. For the fonts it keeps the names of measured fonts in the
+              memory of the page. For the frames it counts changes on the page,
+              but does not look at what changed. For WebRTC it sees that a page
+              starts to collect network addresses and whether it then connects
+              to another side, but does not read the addresses. It does not read
+              the charge of the battery or the list of voices either, only that
+              a page asked for them. It does not read the text of pages, forms,
+              passwords or cookies.
+            </p>
+            <p>
+              It also notices when a page saves something that looks like an ID
+              in localStorage, IndexedDB or the Cache API, or gets it in the
+              ETag header of a tiny image. When the browser asks for an image
+              again, the answer may have no size, so then only the ETag is
+              checked. For this it looks at the saved value or at the headers of
+              the answer for a moment. It never keeps the value: only where it
+              was saved and how many times, and for an ETag the name of the
+              server.
+            </p>
+            <p>
+              It notices scripts of known services that record visits, by the
+              address of the script. It also notices when a page listens to the
+              mouse, the keyboard and scrolling and keeps sending small portions
+              of data. For this it keeps the addresses that the page sends to in
+              the memory of the page for about a minute, and looks at the size
+              of what is sent, not at the content. It does not see what you
+              type.
+            </p>
+            <h2>What it keeps on your device</h2>
+            <ul>
+              <li>
+                For every open tab: the name of the site, the calls, the
+                addresses of the scripts that made them, the saved IDs without
+                their values, and the names of the recording services that were
+                noticed. This is kept in memory and deleted when you close the
+                tab or the browser.
+              </li>
+              <li>
+                Your settings: whether checks are on, and the list of sites you
+                ignore. They stay until you change them or remove the extension.
+              </li>
+            </ul>
+            <h2>What it shares</h2>
+            <p>Nothing.</p>
+            <h2>Chrome Web Store</h2>
+            <p>
+              The use of information received by Fingerwatch follows the
+              <a
+                href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq"
+                >Chrome Web Store User Data Policy</a
+              >, including the Limited Use requirements.
+            </p>
+            <h2>Contact</h2>
+            <p>
+              Questions about this policy:
+              <a href="mailto:contact-trace@bereg.dev"
+                >contact-trace@bereg.dev</a
+              >.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
