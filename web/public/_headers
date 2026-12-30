@@ -1,6 +1,14 @@
 # "no-transform": Cloudflare must not add its analytics script to the page.
+# Permissions-Policy: do not block the camera or the microphone, a browser may
+# then hide them from the Media devices signal.
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), payment=(), usb=()
 
 # Previews of branches. Only trace.bereg.dev should be in search results.
 https://:preview.:account.workers.dev/*
