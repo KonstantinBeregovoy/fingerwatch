@@ -4,14 +4,20 @@ compatibility_date = "2026-12-17"
 # No usage statistics from Wrangler to Cloudflare.
 send_metrics = false
 
+# The site is in Cloudflare Pages on the same address.
+[[routes]]
+pattern = "trace.bereg.dev/api/*"
+zone_name = "bereg.dev"
+
 # Requests are not logged: the site promises not to store them.
 [observability]
 enabled = false
 
-# Records of the Behavior check. Wrangler makes the database at the first deploy.
+# Records of the Behavior check.
 [[d1_databases]]
 binding = "DB"
 database_name = "trace-lab"
+database_id = "bced1549-2a89-48a5-8bf8-7460d1080d0a"
 
 # Every hour: deletes old records.
 [triggers]
