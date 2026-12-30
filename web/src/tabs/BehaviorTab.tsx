@@ -59,7 +59,7 @@ export function BehaviorTab({ onDelete }: BehaviorTabProps) {
     <div className={styles.tab}>
       <CheckTab
         title="Behavior"
-        description="You can be recognized by how you type, move the mouse and scroll. This check measures it, saves the numbers on our server and compares them with earlier tries: yours and of other visitors. It asks you first, and you can delete your data."
+        description="You can be recognized by how you type, move the mouse and scroll. This check measures it, saves the numbers on our server and compares them with earlier tries: yours and those of other visitors. It asks you first, and you can delete your data."
         onRun={() => {
           if (round === 0) {
             setIsAsking(true);

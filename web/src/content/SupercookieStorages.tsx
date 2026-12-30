@@ -3,7 +3,7 @@ import { CardList } from './CardList';
 const STORAGES = [
   {
     title: 'localStorage',
-    text: 'A simple storage that every site has. Sites keep settings there, but an ID fits too. It has no expiry date.',
+    text: 'A simple storage that every site has. Sites keep settings there, but an ID fits too. It has no expiry date, but some browsers, such as Safari, can delete it if you do not come back.',
   },
   {
     title: 'IndexedDB',
