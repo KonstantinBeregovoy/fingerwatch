@@ -15,7 +15,8 @@ export function Footer() {
         <a href="https://github.com/KonstantinBeregovoy" rel="me">
           GitHub
         </a>{' '}
-        · <a href={`mailto:${EMAIL}`}>Email</a>
+        · <a href={`mailto:${EMAIL}`}>Email</a> ·{' '}
+        <a href="/fingerwatch/privacy/">Fingerwatch privacy policy</a>
       </span>
     </SiteFooter>
   );
