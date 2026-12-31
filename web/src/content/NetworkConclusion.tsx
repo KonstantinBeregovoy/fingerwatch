@@ -47,6 +47,19 @@ export function NetworkConclusion({ info, changed }: NetworkConclusionProps) {
             so this alone says little.
           </li>
         )}
+        {headers.get('sec-gpc') === '1' ? (
+          <li>
+            <strong>Global Privacy Control</strong> is on: your browser asks
+            sites not to sell or share your data. Some laws, such as the one in
+            California, require many companies to respect it for the people they
+            protect. It blocks nothing by itself.
+          </li>
+        ) : (
+          <li>
+            <strong>Global Privacy Control</strong> is off or not supported. It
+            is a way to ask every site not to sell or share your data.
+          </li>
+        )}
       </ul>
       <p>
         {changed === undefined
