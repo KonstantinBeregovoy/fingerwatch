@@ -42,6 +42,13 @@ it('shows the checks that could not finish', () => {
   );
 });
 
+it('does not call the Tor network a country', () => {
+  const network = { ...NETWORK, country: 'T1' };
+  expect(getResults({ ...RESULTS, network }, null)[1]).toBe(
+    '192.0.2.1, Tor network',
+  );
+});
+
 it('does without the details that the server does not know', () => {
   const network = { ...NETWORK, ip: null, country: null };
   expect(getResults({ ...RESULTS, network }, null)[1]).toBe(
