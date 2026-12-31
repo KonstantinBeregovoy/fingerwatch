@@ -39,6 +39,10 @@ export function ProtectionSection() {
           In general, protection built into the browser engine is stronger than
           an extension.
         </p>
+        <p>
+          See <a href="/browsers/">what we measured in different browsers</a>,
+          in normal and private windows.
+        </p>
       </div>
     </Section>
   );

@@ -2,7 +2,7 @@
 
 > A free browser fingerprint test. It shows how websites can recognize a visitor without cookies, on the visitor's own browser.
 
-Made by [Konstantin Beregovoy](https://bereg.dev/). The site is one page: https://trace.bereg.dev/. The checks need JavaScript and start when the visitor presses "Run check".
+Made by [Konstantin Beregovoy](https://bereg.dev/). The checks are on one page: https://trace.bereg.dev/. The checks need JavaScript and start when the visitor presses "Run check".
 
 ## Checks
 
@@ -11,6 +11,10 @@ Made by [Konstantin Beregovoy](https://bereg.dev/). The site is one page: https:
 - Supercookies: a random ID saved in localStorage, IndexedDB, the Cache API and the browser cache (ETag), and how it comes back after a part of it is deleted. The server gets the ID and does not store it. Starts only after consent.
 - Behavior: the rhythm of typing, mouse and scrolling, compared with earlier tries. Starts only after consent. Records are deleted after 14 days at most, and database backups keep them for 7 more days.
 - Check all: all the checks above with one consent.
+
+## Browser comparison
+
+https://trace.bereg.dev/browsers/ shows what this test measured in Brave, Chrome, Firefox and Safari, in normal and private windows, with the date, the device and the versions. It is not a rating of security.
 
 ## Also on the page
 

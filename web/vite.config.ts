@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: [
         join(import.meta.dirname, 'index.html'),
+        join(import.meta.dirname, 'browsers/index.html'),
         // Chrome Web Store asks for a public address of this policy.
         join(import.meta.dirname, 'fingerwatch/privacy/index.html'),
       ],
