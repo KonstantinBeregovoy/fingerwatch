@@ -1,5 +1,4 @@
-/** Tells the page if the browser brought the ID back: "1" or "0". */
-export const RETURNED_HEADER = 'X-Id-Returned';
+import { RETURNED_HEADER } from './etagApi';
 
 /** Transparent GIF, 1×1. */
 const PIXEL = Uint8Array.from(

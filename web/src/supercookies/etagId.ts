@@ -1,3 +1,4 @@
+import { RETURNED_HEADER } from '../../../worker/src/etagApi';
 import { callApi } from '../api/callApi';
 import type { IdStorage } from './idStorage';
 
@@ -18,7 +19,7 @@ export const etagId: IdStorage = {
     if (!value) {
       throw new TypeError('The answer has no ID');
     }
-    return { value, isReturned: response.headers.get('X-Id-Returned') === '1' };
+    return { value, isReturned: response.headers.get(RETURNED_HEADER) === '1' };
   },
   async clear() {
     await callApi(PATH, 'POST');
