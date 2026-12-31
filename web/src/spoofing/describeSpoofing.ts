@@ -51,7 +51,7 @@ const NOISE: readonly { id: ValueId; reason: string }[] = [
   },
   {
     id: 'audio',
-    reason: 'The page made the same sound twice and got different numbers.',
+    reason: 'The page made a sound and got back different numbers.',
   },
 ];
 

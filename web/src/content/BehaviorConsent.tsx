@@ -10,8 +10,9 @@ export function BehaviorConsent() {
       <p>
         The server saves the numbers with a random ID and the date, and compares
         them with the tries of other visitors. It does not save your name or IP
-        address. Still, a typing rhythm can count as biometric data: it may be
-        possible to recognize you by it.
+        address. It only counts the requests from one address for about a
+        minute, to stop floods. Still, a typing rhythm can count as biometric
+        data: it may be possible to recognize you by it.
       </p>
       <p>
         The record is deleted after 14 days at most, or earlier with the “Delete

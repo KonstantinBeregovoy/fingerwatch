@@ -3,6 +3,7 @@ export interface Env {
   /** Address of the site in local development. Never set in production. */
   DEV_ORIGIN?: string;
   DB: D1Database;
+  BEHAVIOR_LIMIT: RateLimit;
 }
 
 export type Handler = (

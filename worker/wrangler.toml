@@ -27,6 +27,13 @@ binding = "DB"
 database_name = "trace-lab"
 database_id = "bced1549-2a89-48a5-8bf8-7460d1080d0a"
 
+# Tries of the Behavior check from one IP address, about so many a minute in
+# each location of Cloudflare. A person needs far fewer. The ID is our own number.
+[[ratelimits]]
+name = "BEHAVIOR_LIMIT"
+namespace_id = "51831"
+simple = { limit = 10, period = 60 }
+
 # Every hour: deletes old records.
 [triggers]
 crons = ["0 * * * *"]

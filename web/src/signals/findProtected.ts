@@ -1,5 +1,6 @@
 import { readAudio } from './audio';
 import { getScreenSize } from './getScreenSize';
+import { hasAudioNoise } from './hasAudioNoise';
 import { hasCanvasNoise } from './hasCanvasNoise';
 import { getExpectedPixels, readTestCanvas } from './testCanvas';
 import type { SignalResult } from './signal';
@@ -41,13 +42,25 @@ function isNoisyCanvas(value: unknown): boolean {
   }
 }
 
-/** The same sound rendered again gives the same number, unless there is noise. */
+/**
+ * Known samples come back changed, or the same sound rendered again gives
+ * another number.
+ */
 async function isNoisyAudio(value: unknown): Promise<boolean> {
   if (typeof value !== 'number') {
     return false;
   }
   try {
-    return (await readAudio()) !== value;
+    return hasChangedSamples() || (await readAudio()) !== value;
+  } catch {
+    return false;
+  }
+}
+
+/** If this check cannot run, the sound is still compared. */
+function hasChangedSamples(): boolean {
+  try {
+    return hasAudioNoise();
   } catch {
     return false;
   }

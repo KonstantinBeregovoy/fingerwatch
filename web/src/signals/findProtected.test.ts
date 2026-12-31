@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readAudio } from './audio';
 import { findProtected } from './findProtected';
+import { hasAudioNoise } from './hasAudioNoise';
 import type { SignalResult } from './signal';
 
 vi.mock('./audio', () => ({ readAudio: vi.fn() }));
+vi.mock('./hasAudioNoise', () => ({ hasAudioNoise: vi.fn(() => false) }));
 vi.mock('./testCanvas', () => ({
   readTestCanvas: () => new Uint8ClampedArray([46, 196, 182, 255]),
   getExpectedPixels: () => new Uint8ClampedArray([46, 196, 182, 255]),
@@ -31,6 +33,20 @@ describe('findProtected', () => {
 
   it('keeps the real screen as trackable when only the sound has noise', async () => {
     setUp({ audio: 201.498, toolbar: 90, screen: [1800, 1169] });
+    expect(await find(255)).toEqual(['audio']);
+  });
+
+  it('finds noise that stays the same for the whole session', async () => {
+    setUp({ audio: 201.89, toolbar: 90, screen: [1800, 1169] });
+    vi.mocked(hasAudioNoise).mockReturnValueOnce(true);
+    expect(await find(255)).toEqual(['audio']);
+  });
+
+  it('still compares the sounds if the known samples cannot be read', async () => {
+    setUp({ audio: 201.498, toolbar: 90, screen: [1800, 1169] });
+    vi.mocked(hasAudioNoise).mockImplementationOnce(() => {
+      throw new Error('AudioBuffer is not available');
+    });
     expect(await find(255)).toEqual(['audio']);
   });
 

@@ -6,7 +6,8 @@ export function BehaviorFailed() {
     <Callout title="The check could not finish">
       <p>
         The page did not get a usable answer from the server. Check your
-        connection and press “Compare” again.
+        connection and press “Compare” again. After many tries in a row, wait a
+        minute first.
       </p>
     </Callout>
   );
