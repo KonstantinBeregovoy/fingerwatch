@@ -51,16 +51,16 @@ async function isNoisyAudio(value: unknown): Promise<boolean> {
     return false;
   }
   try {
-    return hasChangedSamples() || (await readAudio()) !== value;
+    return (await hasChangedSamples()) || (await readAudio()) !== value;
   } catch {
     return false;
   }
 }
 
 /** If this check cannot run, the sound is still compared. */
-function hasChangedSamples(): boolean {
+async function hasChangedSamples(): Promise<boolean> {
   try {
-    return hasAudioNoise();
+    return await hasAudioNoise();
   } catch {
     return false;
   }
