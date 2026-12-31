@@ -2,6 +2,7 @@ import { Sections, Wrap } from 'bereg-ds/react';
 import { useState } from 'react';
 import styles from './App.module.css';
 import { AboutSection } from './content/AboutSection';
+import { CompanySection } from './content/CompanySection';
 import { EntropySection } from './content/EntropySection';
 import { Footer } from './content/Footer';
 import { Intro } from './content/Intro';
@@ -66,6 +67,7 @@ export function App() {
             <EntropySection />
             <ProtectionSection />
             <QuestionsSection />
+            <CompanySection />
             <LinksSection />
           </Sections>
         </Wrap>

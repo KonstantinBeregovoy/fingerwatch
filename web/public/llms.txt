@@ -19,3 +19,4 @@ Made by [Konstantin Beregovoy](https://bereg.dev/). The site is one page: https:
 - How rare details add up (entropy)
 - How to protect yourself, browser by browser
 - Questions and answers
+- For companies: a paid check of a website, which shows the scripts that read signals used for fingerprinting. Contact: contact-trace@bereg.dev
