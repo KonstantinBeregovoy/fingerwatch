@@ -34,6 +34,9 @@ export function getOverview(
 
 function describeNetwork({ ip, country }: NetworkInfo): string {
   const address = ip ?? 'IP address unknown';
+  if (country === 'T1') {
+    return `${address}, Tor network`;
+  }
   return country ? `${address}, country ${country}` : address;
 }
 

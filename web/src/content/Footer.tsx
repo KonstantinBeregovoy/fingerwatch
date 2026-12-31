@@ -1,6 +1,5 @@
 import { SiteFooter } from 'bereg-ds/react';
-
-const EMAIL = 'contact-trace@bereg.dev';
+import { EMAIL } from './email';
 
 export function Footer() {
   return (

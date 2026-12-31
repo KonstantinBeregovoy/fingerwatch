@@ -1,6 +1,6 @@
 import type { NetworkInfo } from '../../../worker/src/networkInfo';
 
-/** Checks the answer: the site and the API are deployed separately. */
+/** Checks the answer: a page opened before an update gets it from the new API. */
 export function isNetworkInfo(value: unknown): value is NetworkInfo {
   if (typeof value !== 'object' || value === null) {
     return false;
