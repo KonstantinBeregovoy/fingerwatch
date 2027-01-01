@@ -4,6 +4,7 @@ import styles from './App.module.css';
 import { AboutSection } from './content/AboutSection';
 import { CompanySection } from './content/CompanySection';
 import { EntropySection } from './content/EntropySection';
+import { ExtensionSection } from './content/ExtensionSection';
 import { Footer } from './content/Footer';
 import { Intro } from './content/Intro';
 import { LinksSection } from './content/LinksSection';
@@ -66,6 +67,7 @@ export function App() {
             <AboutSection />
             <EntropySection />
             <ProtectionSection />
+            <ExtensionSection />
             <QuestionsSection />
             <CompanySection />
             <LinksSection />
