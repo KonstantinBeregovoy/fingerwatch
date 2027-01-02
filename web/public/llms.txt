@@ -22,6 +22,6 @@ https://trace.bereg.dev/browsers/ shows what this test measured in Brave, Chrome
 - What fingerprinting is
 - How rare details add up (entropy)
 - How to protect yourself, browser by browser
-- Fingerwatch, a free extension for Chrome that warns when a website tries to fingerprint the browser: https://chromewebstore.google.com/detail/fingerwatch-fingerprintin/ilecmklgcnnlebpdkkmjakmpjibimbdk
+- Fingerwatch, a free extension for Chrome and Firefox that warns when a website tries to fingerprint the browser. Chrome: https://chromewebstore.google.com/detail/fingerwatch-fingerprintin/ilecmklgcnnlebpdkkmjakmpjibimbdk, Firefox: https://addons.mozilla.org/firefox/addon/fingerwatch-detector/
 - Questions and answers
 - For companies: a paid check of a website, which shows the scripts that read signals used for fingerprinting. Contact: contact-trace@bereg.dev
